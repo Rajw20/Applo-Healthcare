@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apollo Hospitals Patient Analytics Dashboard — a Power BI portfolio project exploring hospital operations, patient demographics, admissions, diagnoses and billing." />
+  <title>Apollo Hospitals | Patient Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#10243e;--blue:#1687ed;--cyan:#43c6e8;--ink:#172b45;--muted:#64748b;--line:#e5edf5;--bg:#f5f9fd;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.4px}.brand img{width:45px;height:45px;object-fit:contain}.brand span{font-size:16px}.navlinks{display:flex;gap:28px;color:#53657b;font-size:13px;font-weight:600}.navlinks a:hover{color:var(--blue)}
+    .hero{padding:68px 0 52px;background:radial-gradient(ellipse at 85% 10%,#d8f3ff 0,transparent 34%),linear-gradient(135deg,#f5faff,#edf6ff 60%,#f8fbff);border-top:1px solid #eaf1f8}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #cfe8fb;border-radius:99px;background:#fff;color:#1676c9;font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}.dot{width:7px;height:7px;background:#20b8a2;border-radius:50%}h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.15;letter-spacing:-1px}h1{font-size:clamp(38px,6vw,64px);max-width:760px;margin:22px 0 16px;color:var(--navy)}h1 span{color:var(--blue)}.lead{max-width:670px;color:#5c6f85;font-size:17px;margin:0 0 28px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:10px;font-size:13px;font-weight:700;transition:.2s}.primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px #1687ed30}.primary:hover{background:#0874d5;transform:translateY(-2px)}.secondary{background:#fff;border:1px solid #d9e5f0;color:var(--navy)}.secondary:hover{border-color:var(--blue)}.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:#708198;font-size:12px}.meta b{color:#314760}
+    .preview-section{margin-top:-8px;padding-bottom:68px}.preview-frame{padding:12px;background:#fff;border:1px solid #e3edf6;border-radius:18px;box-shadow:0 24px 65px #173c6414}.preview-frame img{display:block;width:100%;height:auto;border-radius:10px}.preview-caption{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 5px 1px;color:#718197;font-size:12px}.live-dot{color:#119b83;font-weight:700}
+    section.content{padding:65px 0}.section-tag{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}h2{font-size:clamp(27px,4vw,38px);margin:10px 0 12px;color:var(--navy)}.section-intro{max-width:650px;color:var(--muted);margin:0 0 30px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 5px 18px #173c6407}.icon{width:39px;height:39px;border-radius:11px;background:#eaf5ff;display:grid;place-items:center;color:#087fdf;font-size:19px;margin-bottom:15px}.card h3{font-size:16px;letter-spacing:-.3px;margin:0 0 7px}.card p{font-size:13px;color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.stat strong{display:block;font:800 24px Manrope;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}.tech{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{padding:9px 13px;background:#fff;border:1px solid var(--line);border-radius:99px;font-size:12px;font-weight:700;color:#40556d}
+    .download{background:linear-gradient(120deg,#102b4b,#14558a);color:#fff;border-radius:18px;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:25px}.download h2{color:#fff;margin:0 0 8px}.download p{color:#d1e3f3;margin:0;font-size:13px}.download .btn{background:#fff;color:#14558a;white-space:nowrap}.note{font-size:11px;color:#8796a8;margin-top:13px}footer{border-top:1px solid var(--line);padding:24px 0;color:#8391a3;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:760px){.navlinks{gap:13px;font-size:11px}.hero{padding:48px 0 40px}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.download{display:block;padding:27px}.download .btn{margin-top:20px}.preview-caption{display:block}.preview-caption span{display:block;margin-top:4px}}
+    @media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}.navlinks a:nth-child(2){display:none}.brand span{font-size:13px}.grid{grid-template-columns:1fr}h1{font-size:39px}.lead{font-size:15px}.preview-frame{padding:7px;border-radius:13px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top"><img src="assets/apollo-logo.png" alt="Apollo Hospitals logo"><span>DATA PORTFOLIO <span style="color:#1687ed">/ 02</span></span></a>
+      <div class="navlinks"><a href="#overview">Overview</a><a href="#insights">Dashboard</a><a href="#tools">Tech stack</a><a href="#download">Get project</a></div>
+    </nav>
+  </div>
+  <main id="top">
+    <header class="hero"><div class="wrap">
+      <div class="eyebrow"><i class="dot"></i> Power BI · Data Analytics Project</div>
+      <h1>A clearer view of<br><span>patient care & operations.</span></h1>
+      <p class="lead">An interactive hospital analytics dashboard built to explore patient demographics, clinical activity, admissions, diagnoses and billing performance through a single visual experience.</p>
+      <div class="actions"><a class="btn primary" href="PROJECT2.0.pbix" download>↓ Download Power BI file</a><a class="btn secondary" href="#dashboard">Explore dashboard&nbsp; ↘</a></div>
+      <div class="meta"><span><b>Project</b> 02</span><span><b>Domain</b> Healthcare Analytics</span><span><b>Tool</b> Microsoft Power BI</span></div>
+    </div></header>
+    <div class="wrap preview-section" id="dashboard"><div class="preview-frame">
+      <img src="assets/dashboard-preview.webp" alt="Apollo Hospitals patient analytics dashboard preview">
+      <div class="preview-caption"><span>APOLLO HOSPITALS · PATIENT ANALYTICS DASHBOARD</span><span class="live-dot">● Dashboard preview</span></div>
+    </div></div>
+    <section class="content" id="overview"><div class="wrap">
+      <div class="section-tag">01 / Project overview</div><h2>Turning hospital data into<br>actionable visibility.</h2>
+      <p class="section-intro">This Power BI report brings multiple hospital performance indicators into one place. It is designed to help viewers explore patterns across billing, length of stay, patient gender, medication, hospital and admission activity.</p>
+      <div class="grid">
+        <article class="card"><div class="icon">⌁</div><h3>Patient demographics</h3><p>Explore the patient distribution by gender and understand the composition of the patient population.</p></article>
+        <article class="card"><div class="icon">▥</div><h3>Billing & length of stay</h3><p>Review total and average bill amounts alongside average patient stay duration.</p></article>
+        <article class="card"><div class="icon">＋</div><h3>Hospital comparison</h3><p>Compare patient counts across hospitals and view the leading facilities in the report.</p></article>
+        <article class="card"><div class="icon">◷</div><h3>Admission trends</h3><p>See monthly billing patterns by admission type and a summary of admission-date counts.</p></article>
+        <article class="card"><div class="icon">⌕</div><h3>Diagnosis overview</h3><p>Use the hospital-level diagnosis visual to compare the records represented in the report.</p></article>
+        <article class="card"><div class="icon">▤</div><h3>Patient-level details</h3><p>Review tabular details including hospital, bed, patient ID, gender, medication and stay days.</p></article>
+      </div>
+    </div></section>
+    <section class="content" id="insights" style="background:#edf5fc"><div class="wrap">
+      <div class="section-tag">02 / Snapshot from the report</div><h2>Key dashboard indicators</h2><p class="section-intro">The values below are taken from the dashboard screenshot included with this project.</p>
+      <div class="stats"><div class="stat"><strong>77.23M</strong><span>Sum of bill amount</span></div><div class="stat"><strong>8.15</strong><span>Average stay days</span></div><div class="stat"><strong>77.23K</strong><span>Average bill amount</span></div><div class="stat"><strong>1K</strong><span>Patient records shown</span></div></div>
+      <p class="note">Displayed figures reflect the supplied dashboard preview and may change if report filters or source data are updated.</p>
+    </div></section>
+    <section class="content" id="tools"><div class="wrap">
+      <div class="section-tag">03 / Built with</div><h2>Tools & skills</h2><p class="section-intro">The project file is provided in Power BI Desktop format. The dashboard demonstrates visual analytics and report design for a healthcare use case.</p>
+      <div class="tech"><span class="pill">Microsoft Power BI</span><span class="pill">Data Visualization</span><span class="pill">Dashboard Design</span><span class="pill">Healthcare Analytics</span><span class="pill">KPI Reporting</span><span class="pill">Business Intelligence</span></div>
+    </div></section>
+    <section class="content" id="download"><div class="wrap"><div class="download"><div><div class="section-tag" style="color:#7bd4ff">04 / Explore the source file</div><h2>Want to interact with the report?</h2><p>Download the original .pbix file and open it with Microsoft Power BI Desktop.</p></div><a class="btn" href="PROJECT2.0.pbix" download>↓ Download PROJECT2.0.pbix</a></div><p class="note">You need Power BI Desktop to open and interact with the .pbix report. The preview image is provided for visitors who do not have Power BI installed.</p></div></section>
+  </main>
+  <footer><div class="wrap foot"><span>© 2026 · Data Analytics Portfolio · Project 02</span><span>Designed to showcase a Power BI healthcare analytics project.</span></div></footer>
+</body>
+</html>
